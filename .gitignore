@@ -1,0 +1,11 @@
+cache/*
+!cache/.gitkeep
+
+__pycache__/
+*.py[cod]
+
+calibration/images/*
+!calibration/images/.gitkeep
+
+output/*
+!output/.gitkeep

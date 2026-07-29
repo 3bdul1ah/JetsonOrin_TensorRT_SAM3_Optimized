@@ -1,0 +1,37 @@
+services:
+  efficientsam3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: efficientsam3-jetson:jp6-cu126-trt10.3
+    platform: linux/arm64
+    runtime: nvidia
+    restart: unless-stopped
+    env_file:
+      - runtime.env
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    ports:
+      - "0.0.0.0:${HOST_PORT:-8080}:8080"
+    volumes:
+      - ./models:/models:ro
+      - ./cache:/engines
+      - ./input:/input:ro
+      - ./output:/output
+      - ./calibration:/calibration:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    shm_size: 1gb
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

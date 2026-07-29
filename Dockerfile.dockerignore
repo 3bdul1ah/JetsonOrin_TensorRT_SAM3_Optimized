@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!Dockerfile.dockerignore
+!requirements.txt
+!*.py
+!entrypoint.sh
+!config/
+!config/logging.json
+!model_runtime/
+!model_runtime/esam3_onnx.py
+!model_runtime/esam3_tokenizer.py
+!input/
+!input/sample.jpg
