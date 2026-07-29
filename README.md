@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # EfficientSAM3 on Jetson Orin
 
 Standalone ARM64 deployment for EfficientSAM3 using ONNX Runtime and the
@@ -262,5 +261,3 @@ rebuild it.
 - [JetPack 6.2 release notes](https://docs.nvidia.com/jetson/jetpack/6.2/release-notes/index.html)
 - [ONNX Runtime TensorRT EP](https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html)
 =======
->>>>>>> b4a00a4dc6249f0f0fd07240f1eb7a1e289c32af
-# JetsonOrin_TensorRT_SAM3_Optimized
